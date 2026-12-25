@@ -12,6 +12,25 @@ class App extends Component {
     filter: "",
   };
 
+  componentDidMount(){
+    const saveContacts = window.localStorage.getItem("contactKey")
+    if (saveContacts) {
+      this.setState({
+        contacts: JSON.parse(saveContacts)
+      })
+    }else{
+      this.setState({
+        contacts: this.state.contacts
+      })
+    }
+  }
+
+  componentDidUpdate(_, prevState){
+    if (prevState.contacts.length !== this.state.contacts.length) {
+      window.localStorage.setItem("contactKey", JSON.stringify(this.state.contacts))
+    }
+  }
+
   addContact = (name, number) => {
     const { contacts } = this.state;
 
